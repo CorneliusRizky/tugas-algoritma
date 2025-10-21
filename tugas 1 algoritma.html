@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowchart dan Pseudocode Gaji Karyawan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+        }
+        
+        .shape {
+            padding: 15px 25px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .shape:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .terminal {
+            background: #4CAF50;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .process {
+            background: #2196F3;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .input-output {
+            background: #FF9800;
+            color: white;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+            padding: 15px 40px;
+        }
+        
+        .decision {
+            background: #F44336;
+            color: white;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            padding: 25px 50px;
+            min-width: 180px;
+        }
+        
+        .arrow {
+            width: 3px;
+            height: 30px;
+            background: #667eea;
+            position: relative;
+        }
+        
+        .arrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #667eea;
+        }
+        
+        .branch-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .label {
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .pseudocode-container {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 30px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+            border: 2px solid #667eea;
+        }
+        
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+        
+        .string {
+            color: #ce9178;
+        }
+        
+        .number {
+            color: #b5cea8;
+        }
+        
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+        
+        .variable {
+            color: #9cdcfe;
+        }
+        
+        .operator {
+            color: #d4d4d4;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #1976d2;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .info-box ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .info-box li {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ALGORITMA PERHITUNGAN GAJI KARYAWAN</h1>
+        <p class="subtitle">Flowchart dan Pseudocode dengan Golongan dan Jam Lembur</p>
+        
+        <div class="info-box">
+            <h3>📋 Spesifikasi Sistem</h3>
+            <ul>
+                <li><strong>Input:</strong> Golongan Karyawan (A/B/C) dan Jam Lembur</li>
+                <li><strong>Output:</strong> Total Penghasilan (Gaji Pokok + Gaji Lembur)</li>
+                <li><strong>Gaji Pokok:</strong> Golongan A = Rp 5.000.000 | Golongan B = Rp 6.500.000 | Golongan C = Rp 9.500.000</li>
+                <li><strong>Persentase Lembur:</strong> 1 jam = 30% | 2 jam = 32% | 3 jam = 34% | 4 jam = 36% | ≥5 jam = 38%</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔷 FLOWCHART</h2>
+            <div class="flowchart-container">
+                <div class="shape terminal">MULAI</div>
+                <div class="arrow"></div>
+                
+                <div class="shape input-output">INPUT: Golongan, JamLembur</div>
+                <div class="arrow"></div>
+                
+                <div class="shape decision">Golongan = A?</div>
+                
+                <div class="branch-container">
+                    <div class="branch">
+                        <div class="label">YA</div>
+                        <div class="shape process">GajiPokok = 5000000</div>
+                    </div>
+                    <div class="branch">
+                        <div class="label">TIDAK</div>
+                        <div class="shape decision">Golongan = B?</div>
+                        <div class="branch-container" style="margin-top: 15px;">
+                            <div class="branch">
+                                <div class="label">YA</div>
+                                <div class="shape process">GajiPokok = 6500000</div>
+                            </div>
+                            <div class="branch">
+                                <div class="label">TIDAK</div>
+                                <div class="shape process">GajiPokok = 9500000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arrow" style="margin-top: 20px;"></div>
+                
+                <div class="shape decision">JamLembur = 1?</div>
+                
+                <div class="branch-container">
+                    <div class="branch">
+                        <div class="label">YA</div>
+                        <div class="shape process">PersenLembur = 0.30</div>
+                    </div>
+                    <div class="branch">
+                        <div class="label">TIDAK</div>
+                        <div class="shape decision">JamLembur = 2?</div>
+                        <div class="branch-container" style="margin-top: 15px;">
+                            <div class="branch">
+                                <div class="label">YA</div>
+                                <div class="shape process">PersenLembur = 0.32</div>
+                            </div>
+                            <div class="branch">
+                                <div class="label">TIDAK</div>
+                                <div class="shape decision" style="font-size: 12px;">JamLembur = 3?</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <div class="label">Lanjutan Decision Tree...</div>
+                    <p style="color: #666; font-size: 13px; margin-top: 10px;">
+                        (Proses dilanjutkan untuk JamLembur = 4 dan ≥5 dengan persen 0.36 dan 0.38)
+                    </p>
+                </div>
+                
+                <div class="arrow"></div>
+                
+                <div class="shape process">GajiLembur = GajiPokok × PersenLembur</div>
+                <div class="arrow"></div>
+                
+                <div class="shape process">TotalGaji = GajiPokok + GajiLembur</div>
+                <div class="arrow"></div>
+                
+                <div class="shape input-output">OUTPUT: TotalGaji</div>
+                <div class="arrow"></div>
+                
+                <div class="shape terminal">SELESAI</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💻 PSEUDOCODE</h2>
+            <div class="pseudocode-container">
+<span class="keyword">ALGORITMA</span> HitungGajiKaryawan
+
+<span class="comment">// Deklarasi Variabel</span>
+<span class="keyword">DEKLARASI</span>
+    <span class="variable">Golongan</span> : <span class="keyword">string</span>
+    <span class="variable">JamLembur</span> : <span class="keyword">integer</span>
+    <span class="variable">GajiPokok</span> : <span class="keyword">real</span>
+    <span class="variable">PersenLembur</span> : <span class="keyword">real</span>
+    <span class="variable">GajiLembur</span> : <span class="keyword">real</span>
+    <span class="variable">TotalGaji</span> : <span class="keyword">real</span>
+
+<span class="comment">// Algoritma Utama</span>
+<span class="keyword">MULAI</span>
+    <span class="comment">// Input data karyawan</span>
+    <span class="keyword">INPUT</span> <span class="variable">Golongan</span>
+    <span class="keyword">INPUT</span> <span class="variable">JamLembur</span>
+    
+    <span class="comment">// Menentukan Gaji Pokok berdasarkan Golongan</span>
+    <span class="keyword">IF</span> <span class="variable">Golongan</span> <span class="operator">=</span> <span class="string">"A"</span> <span class="keyword">THEN</span>
+        <span class="variable">GajiPokok</span> <span class="operator">←</span> <span class="number">5000000</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">Golongan</span> <span class="operator">=</span> <span class="string">"B"</span> <span class="keyword">THEN</span>
+        <span class="variable">GajiPokok</span> <span class="operator">←</span> <span class="number">6500000</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">Golongan</span> <span class="operator">=</span> <span class="string">"C"</span> <span class="keyword">THEN</span>
+        <span class="variable">GajiPokok</span> <span class="operator">←</span> <span class="number">9500000</span>
+    <span class="keyword">ELSE</span>
+        <span class="keyword">OUTPUT</span> <span class="string">"Golongan tidak valid!"</span>
+        <span class="keyword">STOP</span>
+    <span class="keyword">END IF</span>
+    
+    <span class="comment">// Menentukan Persentase Lembur berdasarkan Jam Lembur</span>
+    <span class="keyword">IF</span> <span class="variable">JamLembur</span> <span class="operator">=</span> <span class="number">1</span> <span class="keyword">THEN</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0.30</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">JamLembur</span> <span class="operator">=</span> <span class="number">2</span> <span class="keyword">THEN</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0.32</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">JamLembur</span> <span class="operator">=</span> <span class="number">3</span> <span class="keyword">THEN</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0.34</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">JamLembur</span> <span class="operator">=</span> <span class="number">4</span> <span class="keyword">THEN</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0.36</span>
+    <span class="keyword">ELSE IF</span> <span class="variable">JamLembur</span> <span class="operator">≥</span> <span class="number">5</span> <span class="keyword">THEN</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0.38</span>
+    <span class="keyword">ELSE</span>
+        <span class="variable">PersenLembur</span> <span class="operator">←</span> <span class="number">0</span>    <span class="comment">// Tidak ada lembur</span>
+    <span class="keyword">END IF</span>
+    
+    <span class="comment">// Menghitung Gaji Lembur</span>
+    <span class="variable">GajiLembur</span> <span class="operator">←</span> <span class="variable">GajiPokok</span> <span class="operator">×</span> <span class="variable">PersenLembur</span>
+    
+    <span class="comment">// Menghitung Total Gaji</span>
+    <span class="variable">TotalGaji</span> <span class="operator">←</span> <span class="variable">GajiPokok</span> <span class="operator">+</span> <span class="variable">GajiLembur</span>
+    
+    <span class="comment">// Menampilkan hasil</span>
+    <span class="keyword">OUTPUT</span> <span class="string">"Gaji Pokok: Rp"</span><span class="operator">,</span> <span class="variable">GajiPokok</span>
+    <span class="keyword">OUTPUT</span> <span class="string">"Gaji Lembur: Rp"</span><span class="operator">,</span> <span class="variable">GajiLembur</span>
+    <span class="keyword">OUTPUT</span> <span class="string">"Total Penghasilan: Rp"</span><span class="operator">,</span> <span class="variable">TotalGaji</span>
+    
+<span class="keyword">SELESAI</span>
+            </div>
+        </div>
+
+        <div class="info-box" style="background: #fff3e0; border-left-color: #ff9800;">
+            <h3>📝 Contoh Eksekusi</h3>
+            <div style="font-family: monospace; background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
+                <strong>Input:</strong><br>
+                Golongan = "B"<br>
+                JamLembur = 3<br><br>
+                
+                <strong>Proses:</strong><br>
+                GajiPokok = 6.500.000 (Golongan B)<br>
+                PersenLembur = 0.34 (3 jam lembur = 34%)<br>
+                GajiLembur = 6.500.000 × 0.34 = 2.210.000<br>
+                TotalGaji = 6.500.000 + 2.210.000 = 8.710.000<br><br>
+                
+                <strong>Output:</strong><br>
+                Total Penghasilan: Rp 8.710.000
+            </div>
+        </div>
+    </div>
+</body>
+</html>
